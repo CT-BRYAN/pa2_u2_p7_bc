@@ -32,6 +32,25 @@ public class Main implements QuarkusApplication {
                     + readByProductNamed.get());
         } else {
             System.out.println("Producto no encontrado ");
+
+        }
+
+        Optional<Pedido> pedidoByNumber = this.pedidoService.buscarPorNumeroNative("PED-0001");
+        if (pedidoByNumber.isPresent()) {
+            System.out.println("Pedido encontrado : "
+                    + pedidoByNumber.get());
+        } else {
+            System.out.println("Pedido no encontrado ");
+
+        }
+
+        Optional<Pedido> pedidoByProduct = this.pedidoService.buscarPorProductoNamedNative("PED-0001");
+        if (pedidoByProduct.isPresent()) {
+            System.out.println("Producto encontrado : "
+                    + pedidoByProduct.get());
+        } else {
+            System.out.println("Producto no encontrado ");
+
         }
 
         return 0;
