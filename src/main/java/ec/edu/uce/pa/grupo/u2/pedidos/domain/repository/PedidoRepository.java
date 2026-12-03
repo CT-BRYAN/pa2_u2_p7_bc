@@ -41,4 +41,10 @@ public interface PedidoRepository {
     // buscar por producto Named Native
     public Optional<Pedido> readByProductNamedNative(String producto);
 
+    // criteria qury
+
+    public Optional<Pedido> readByNumberCriteria(String numero);
+
+    public List<Pedido> readAllFiltros(String numero, String producto, Double precioMinimo);
+
 }

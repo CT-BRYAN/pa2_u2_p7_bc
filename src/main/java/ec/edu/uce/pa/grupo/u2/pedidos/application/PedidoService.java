@@ -72,4 +72,14 @@ public class PedidoService {
         return this.pedidoRepository.readByProductNamedNative(producto);
     }
 
+    // criteria
+
+    public Optional<Pedido> buscarPorNumeroCriteria(String numeroParametro) {
+        return this.pedidoRepository.readByNumberCriteria(numeroParametro);
+    }
+
+    public List<Pedido> buscarTodosFiltros(String numero, String producto, Double precioMinimo) {
+        return this.pedidoRepository.readAllFiltros(numero, producto, precioMinimo);
+    }
+
 }
