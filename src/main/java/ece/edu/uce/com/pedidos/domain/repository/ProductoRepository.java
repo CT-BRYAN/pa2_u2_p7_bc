@@ -1,5 +1,7 @@
 package ece.edu.uce.com.pedidos.domain.repository;
 
+import java.util.Optional;
+
 import ece.edu.uce.com.pedidos.domain.model.Producto;
 
 public interface ProductoRepository {
@@ -10,5 +12,7 @@ public interface ProductoRepository {
     public void update(Producto producto);
 
     public void delete(Integer id);
+
+    public Optional<Producto> readByNombre(String nombre);
 
 }

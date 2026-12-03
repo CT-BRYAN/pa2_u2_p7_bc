@@ -1,10 +1,13 @@
 package ece.edu.uce.com.pedidos.infraestructure.persistence.repository;
 
+import java.util.Optional;
+
 import ece.edu.uce.com.pedidos.domain.model.Envio;
 import ece.edu.uce.com.pedidos.domain.repository.EnvioRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
 public class EnvioRepositoryImpl implements EnvioRepository {
@@ -31,6 +34,15 @@ public class EnvioRepositoryImpl implements EnvioRepository {
     public void delete(Integer id) {
         Envio envio = this.read(id);
         this.entityManager.remove(envio);
+    }
+
+    // JPQL
+    @Override
+    public Optional<Envio> readByEstadoEnvio(String estadoEnvio) {
+        TypedQuery<Envio> query = this.entityManager
+                .createQuery("SELECT e FROM Envio e WHERE e.estadoEnvio = :estadoVariable", Envio.class);
+        query.setParameter("estadoVariable", estadoEnvio);
+        return Optional.ofNullable(query.getSingleResult());
     }
 
 }

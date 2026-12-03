@@ -66,4 +66,10 @@ public class Envio {
         this.fechaEstimadaEntrega = fechaEstimadaEntrega;
     }
 
+    @Override
+    public String toString() {
+        return "Envio [id=" + id + ", direccionDestino=" + direccionDestino + ", estadoEnvio=" + estadoEnvio
+                + ", costoEnvio=" + costoEnvio + ", fechaEstimadaEntrega=" + fechaEstimadaEntrega + "]";
+    }
+
 }

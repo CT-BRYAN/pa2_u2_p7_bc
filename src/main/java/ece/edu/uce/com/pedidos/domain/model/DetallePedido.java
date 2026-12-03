@@ -26,7 +26,6 @@ public class DetallePedido {
     @Column(name = "dtpe_subtotal")
     private Double subtotal;
 
-
     public Integer getId() {
         return id;
     }
@@ -65,6 +64,12 @@ public class DetallePedido {
 
     public void setSubtotal(Double subtotal) {
         this.subtotal = subtotal;
+    }
+
+    @Override
+    public String toString() {
+        return "DetallePedido [id=" + id + ", cantidad=" + cantidad + ", descuento=" + descuento + ", precioUnitario="
+                + precioUnitario + ", subtotal=" + subtotal + "]";
     }
 
 }

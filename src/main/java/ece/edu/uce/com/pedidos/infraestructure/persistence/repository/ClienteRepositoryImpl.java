@@ -1,10 +1,13 @@
 package ece.edu.uce.com.pedidos.infraestructure.persistence.repository;
 
+import java.util.Optional;
+
 import ece.edu.uce.com.pedidos.domain.model.Cliente;
 import ece.edu.uce.com.pedidos.domain.repository.ClienteRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
 public class ClienteRepositoryImpl implements ClienteRepository {
@@ -31,6 +34,15 @@ public class ClienteRepositoryImpl implements ClienteRepository {
     public void delete(Integer id) {
         Cliente cliente = this.read(id);
         this.entityManager.remove(cliente);
+    }
+
+    // JPQL
+    @Override
+    public Optional<Cliente> readByCorreo(String correo) {
+        TypedQuery<Cliente> query = this.entityManager
+                .createQuery("SELECT c FROM Cliente c WHERE c.correo = :correoVariable", Cliente.class);
+        query.setParameter("correoVariable", correo);
+        return Optional.ofNullable(query.getSingleResult());
     }
 
 }

@@ -1,5 +1,7 @@
 package ece.edu.uce.com.pedidos.application;
 
+import java.util.Optional;
+
 import ece.edu.uce.com.pedidos.domain.model.Pedido;
 import ece.edu.uce.com.pedidos.domain.repository.PedidoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -27,6 +29,10 @@ public class PedidoService {
 
     public void eliminar(Integer id) {
         this.pedidoRepository.delete(id);
+    }
+
+    public Optional<Pedido> buscarPorNumero(String numero) {
+        return this.pedidoRepository.readByNumber(numero);
     }
 
 }

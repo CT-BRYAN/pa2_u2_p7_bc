@@ -65,4 +65,10 @@ public class Cliente {
         this.direccion = direccion;
     }
 
+    @Override
+    public String toString() {
+        return "Cliente [id=" + id + ", nombre=" + nombre + ", correo=" + correo + ", telefono=" + telefono
+                + ", direccion=" + direccion + "]";
+    }
+
 }

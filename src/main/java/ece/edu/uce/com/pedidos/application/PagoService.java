@@ -1,5 +1,7 @@
 package ece.edu.uce.com.pedidos.application;
 
+import java.util.Optional;
+
 import ece.edu.uce.com.pedidos.domain.model.Pago;
 import ece.edu.uce.com.pedidos.domain.repository.PagoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -27,6 +29,10 @@ public class PagoService {
 
     public void eliminar(Integer id) {
         this.pagoRepository.delete(id);
+    }
+
+    public Optional<Pago> buscarPorMetodoPago(String metodoPago) {
+        return this.pagoRepository.readByMetodoPago(metodoPago);
     }
 
 }

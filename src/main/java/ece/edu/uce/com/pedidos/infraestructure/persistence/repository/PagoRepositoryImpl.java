@@ -1,10 +1,13 @@
 package ece.edu.uce.com.pedidos.infraestructure.persistence.repository;
 
+import java.util.Optional;
+
 import ece.edu.uce.com.pedidos.domain.model.Pago;
 import ece.edu.uce.com.pedidos.domain.repository.PagoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
 public class PagoRepositoryImpl implements PagoRepository {
@@ -31,6 +34,15 @@ public class PagoRepositoryImpl implements PagoRepository {
     public void delete(Integer id) {
         Pago pago = this.read(id);
         this.entityManager.remove(pago);
+    }
+
+    // JPQL
+    @Override
+    public Optional<Pago> readByMetodoPago(String metodoPago) {
+        TypedQuery<Pago> query = this.entityManager
+                .createQuery("SELECT pg FROM Pago pg WHERE pg.metodoPago = :metodoVariable", Pago.class);
+        query.setParameter("metodoVariable", metodoPago);
+        return Optional.ofNullable(query.getSingleResult());
     }
 
 }

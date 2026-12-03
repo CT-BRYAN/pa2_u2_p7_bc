@@ -66,4 +66,10 @@ public class Pago {
         this.fechaPago = fechaPago;
     }
 
+    @Override
+    public String toString() {
+        return "Pago [id=" + id + ", metodoPago=" + metodoPago + ", monto=" + monto + ", estado=" + estado
+                + ", fechaPago=" + fechaPago + "]";
+    }
+
 }

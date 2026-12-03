@@ -1,5 +1,7 @@
 package ece.edu.uce.com.pedidos.application;
 
+import java.util.Optional;
+
 import ece.edu.uce.com.pedidos.domain.model.Cliente;
 import ece.edu.uce.com.pedidos.domain.repository.ClienteRepository;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -27,5 +29,9 @@ public class ClienteService {
 
     public void eliminar(Integer id) {
         this.clienteRepository.delete(id);
+    }
+
+    public Optional<Cliente> buscarPorCorreo(String correo) {
+        return this.clienteRepository.readByCorreo(correo);
     }
 }

@@ -1,5 +1,7 @@
 package ece.edu.uce.com.pedidos.application;
 
+import java.util.Optional;
+
 import ece.edu.uce.com.pedidos.domain.model.Envio;
 import ece.edu.uce.com.pedidos.domain.repository.EnvioRepository;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -27,6 +29,10 @@ public class EnvioService {
 
     public void eliminar(Integer id) {
         this.envioRepository.delete(id);
+    }
+
+    public Optional<Envio> buscarPorEstadoEnvio(String estadoEnvio) {
+        return this.envioRepository.readByEstadoEnvio(estadoEnvio);
     }
 
 }

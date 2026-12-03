@@ -66,4 +66,10 @@ public class Producto {
         this.disponible = disponible;
     }
 
+    @Override
+    public String toString() {
+        return "Producto [id=" + id + ", nombre=" + nombre + ", descripcion=" + descripcion + ", stock=" + stock
+                + ", disponible=" + disponible + "]";
+    }
+
 }

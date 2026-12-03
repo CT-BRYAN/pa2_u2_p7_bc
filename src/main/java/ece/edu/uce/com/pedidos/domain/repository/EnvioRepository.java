@@ -1,5 +1,7 @@
 package ece.edu.uce.com.pedidos.domain.repository;
 
+import java.util.Optional;
+
 import ece.edu.uce.com.pedidos.domain.model.Envio;
 
 public interface EnvioRepository {
@@ -10,4 +12,6 @@ public interface EnvioRepository {
     public void update(Envio envio);
 
     public void delete(Integer id);
+
+    public Optional<Envio> readByEstadoEnvio(String estadoEnvio);
 }
