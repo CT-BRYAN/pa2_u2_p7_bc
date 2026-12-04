@@ -1,6 +1,6 @@
 package ece.edu.uce.com;
 
-import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 
 import ece.edu.uce.com.pedidos.application.ClienteService;
@@ -44,95 +44,66 @@ public class Main implements QuarkusApplication {
         @Override
         public int run(String... args) throws Exception {
 
-                Pedido pedido = new Pedido();
-                pedido.setNumero("PED-001");
-                pedido.setProducto("TV");
-                pedido.setPrecio(10.0);
-                pedido.setFecha(LocalDateTime.now());
-                this.pedidoService.guardar(pedido);
-
-                Cliente cliente = new Cliente();
-                cliente.setNombre("Ana Perez");
-                cliente.setCorreo("ana.perez@gmail.com");
-                cliente.setTelefono("0993454028");
-                cliente.setDireccion("Quito");
-                this.clienteService.guardar(cliente);
-
-                Producto producto = new Producto();
-                producto.setNombre("Teclado");
-                producto.setDescripcion("Teclado mecanico");
-                producto.setStock(25);
-                producto.setDisponible(true);
-                this.productoService.guardar(producto);
-
-                DetallePedido detalle = new DetallePedido();
-                detalle.setCantidad(2);
-                detalle.setPrecioUnitario(10.0);
-                detalle.setDescuento(0.0);
-                detalle.setSubtotal(20.0);
-                this.detallePedidoService.guardar(detalle);
-
-                Envio envio = new Envio();
-                envio.setDireccionDestino("Quito");
-                envio.setEstadoEnvio("PENDIENTE");
-                envio.setCostoEnvio(5.0);
-                envio.setFechaEstimadaEntrega("2026-12-10");
-                this.envioService.guardar(envio);
-
-                Pago pago = new Pago();
-                pago.setMetodoPago("TARJETA");
-                pago.setMonto(25.0);
-                pago.setEstado("PAGADO");
-                pago.setFechaPago("2026-12-03");
-                this.pagoService.guardar(pago);
-
-                // JPQL - PEDIDO
-                Optional<Pedido> pedidoNumero = this.pedidoService.buscarPorNumero("PED-001");
-                if (pedidoNumero.isPresent()) {
-                        System.out.println("Pedido encontrado por numero:" + pedidoNumero.get());
+                // PEDIDO (Native)
+                Optional<Pedido> pedidoNumeroNative = this.pedidoService.buscarPorNumeroNative("PED-001");
+                if (pedidoNumeroNative.isPresent()) {
+                        System.out.println("Pedido nativo encontrado por numero:" + pedidoNumeroNative.get());
                 } else {
-                        System.out.println("Pedido no encontrado");
+                        System.out.println("Pedido nativo no encontrado");
                 }
+                List<Pedido> pedidosTodosNative = this.pedidoService.buscarTodoNative();
+                System.out.println("Todos los pedidos (nativo):" + pedidosTodosNative);
 
-                // JPQL - CLIENTE
-                Optional<Cliente> clienteCorreo = this.clienteService.buscarPorCorreo("ana.perez@gmail.com");
-                if (clienteCorreo.isPresent()) {
-                        System.out.println("Cliente encontrado por correo: " + clienteCorreo.get());
+                // CLIENTE (Native)
+                Optional<Cliente> clienteCorreoNative = this.clienteService
+                                .buscarPorCorreoNative("ana.perez@gmail.com");
+                if (clienteCorreoNative.isPresent()) {
+                        System.out.println("Cliente nativo encontrado por correo:" + clienteCorreoNative.get());
                 } else {
-                        System.out.println("Cliente no encontrado");
+                        System.out.println("Cliente nativo no encontrado");
                 }
+                List<Cliente> clientesTodosNative = this.clienteService.buscarTodoNative();
+                System.out.println("Todos los clientes (nativo):" + clientesTodosNative);
 
-                // JPQL - PRODUCTO
-                Optional<Producto> productoNombre = this.productoService.buscarPorNombre("Teclado");
-                if (productoNombre.isPresent()) {
-                        System.out.println("Producto encontrado por nombre: " + productoNombre.get());
+                // PRODUCTO (Native)
+                Optional<Producto> productoNombreNative = this.productoService.buscarPorNombreNative("Teclado");
+                if (productoNombreNative.isPresent()) {
+                        System.out.println("Producto nativo encontrado por nombre:" + productoNombreNative.get());
                 } else {
-                        System.out.println("Producto no encontrado");
+                        System.out.println("Producto nativo no encontrado");
                 }
+                List<Producto> productosTodosNative = this.productoService.buscarTodoNative();
+                System.out.println("Todos los productos (nativo):" + productosTodosNative);
 
-                // JPQL - DETALLE_PEDIDO
-                Optional<DetallePedido> detalleCantidad = this.detallePedidoService.buscarPorCantidad(2);
-                if (detalleCantidad.isPresent()) {
-                        System.out.println("Detalle encontrado por cantidad: " + detalleCantidad.get());
+                // DETALLE_PEDIDO (Native)
+                Optional<DetallePedido> detalleCantidadNative = this.detallePedidoService.buscarPorCantidadNative(2);
+                if (detalleCantidadNative.isPresent()) {
+                        System.out.println("Detalle nativo encontrado por cantidad:" + detalleCantidadNative.get());
                 } else {
-                        System.out.println("Detalle no encontrado");
+                        System.out.println("Detalle nativo no encontrado");
                 }
+                List<DetallePedido> detallesTodosNative = this.detallePedidoService.buscarTodoNative();
+                System.out.println("Todos los detalles (nativo):" + detallesTodosNative);
 
-                // JPQL - ENVIO
-                Optional<Envio> envioEstado = this.envioService.buscarPorEstadoEnvio("PENDIENTE");
-                if (envioEstado.isPresent()) {
-                        System.out.println("Envío encontrado por estado: " + envioEstado.get());
+                // ENVIO (Native)
+                Optional<Envio> envioEstadoNative = this.envioService.buscarPorEstadoEnvioNative("PENDIENTE");
+                if (envioEstadoNative.isPresent()) {
+                        System.out.println("Envio nativo encontrado por estado:" + envioEstadoNative.get());
                 } else {
-                        System.out.println("Envío no encontrado");
+                        System.out.println("Envio nativo no encontrado");
                 }
+                List<Envio> enviosTodosNative = this.envioService.buscarTodoNative();
+                System.out.println("Todos los envios (nativo):" + enviosTodosNative);
 
-                // JPQL - PAGO
-                Optional<Pago> pagoMetodo = this.pagoService.buscarPorMetodoPago("TARJETA");
-                if (pagoMetodo.isPresent()) {
-                        System.out.println("Pago encontrado por método: " + pagoMetodo.get());
+                // PAGO (Native)
+                Optional<Pago> pagoMetodoNative = this.pagoService.buscarPorMetodoPagoNative("TARJETA");
+                if (pagoMetodoNative.isPresent()) {
+                        System.out.println("Pago nativo encontrado por metodo:" + pagoMetodoNative.get());
                 } else {
-                        System.out.println("Pago no encontrado");
+                        System.out.println("Pago nativo no encontrado");
                 }
+                List<Pago> pagosTodosNative = this.pagoService.buscarTodoNative();
+                System.out.println("Todos los pagos (nativo):" + pagosTodosNative);
                 return 0;
         }
 

@@ -1,5 +1,6 @@
 package ece.edu.uce.com.pedidos.infraestructure.persistence.repository;
 
+import java.util.List;
 import java.util.Optional;
 
 import ece.edu.uce.com.pedidos.domain.model.Producto;
@@ -7,6 +8,7 @@ import ece.edu.uce.com.pedidos.domain.repository.ProductoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
@@ -43,6 +45,24 @@ public class ProductoRepositoryImpl implements ProductoRepository {
                 .createQuery("SELECT pr FROM Producto pr WHERE pr.nombre = :nombreVariable", Producto.class);
         query.setParameter("nombreVariable", nombre);
         return Optional.ofNullable(query.getSingleResult());
+    }
+
+    // Native
+    @Override
+    public Optional<Producto> readByNombreNative(String nombre) {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM productos pr WHERE pr.prod_nombre = :nombre",
+                Producto.class);
+        myQuery.setParameter("nombre", nombre);
+        return Optional.ofNullable((Producto) myQuery.getSingleResult());
+    }
+
+    @Override
+    public List<Producto> readAllNative() {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM productos",
+                Producto.class);
+        return myQuery.getResultList();
     }
 
 }

@@ -1,5 +1,6 @@
 package ece.edu.uce.com.pedidos.infraestructure.persistence.repository;
 
+import java.util.List;
 import java.util.Optional;
 
 import ece.edu.uce.com.pedidos.domain.model.Envio;
@@ -7,6 +8,7 @@ import ece.edu.uce.com.pedidos.domain.repository.EnvioRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
@@ -45,4 +47,21 @@ public class EnvioRepositoryImpl implements EnvioRepository {
         return Optional.ofNullable(query.getSingleResult());
     }
 
+    // Native
+    @Override
+    public Optional<Envio> readByEstadoEnvioNative(String estadoEnvio) {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM envios e WHERE e.envi_estado_envio = :estadoEnvio",
+                Envio.class);
+        myQuery.setParameter("estadoEnvio", estadoEnvio);
+        return Optional.ofNullable((Envio) myQuery.getSingleResult());
+    }
+
+    @Override
+    public List<Envio> readAllNative() {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM envios",
+                Envio.class);
+        return myQuery.getResultList();
+    }
 }

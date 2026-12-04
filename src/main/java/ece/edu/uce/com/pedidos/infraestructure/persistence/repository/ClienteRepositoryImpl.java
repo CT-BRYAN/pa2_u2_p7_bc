@@ -1,5 +1,6 @@
 package ece.edu.uce.com.pedidos.infraestructure.persistence.repository;
 
+import java.util.List;
 import java.util.Optional;
 
 import ece.edu.uce.com.pedidos.domain.model.Cliente;
@@ -7,6 +8,7 @@ import ece.edu.uce.com.pedidos.domain.repository.ClienteRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
@@ -43,6 +45,24 @@ public class ClienteRepositoryImpl implements ClienteRepository {
                 .createQuery("SELECT c FROM Cliente c WHERE c.correo = :correoVariable", Cliente.class);
         query.setParameter("correoVariable", correo);
         return Optional.ofNullable(query.getSingleResult());
+    }
+
+    // Native
+    @Override
+    public Optional<Cliente> readByCorreoNative(String correo) {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM clientes c WHERE c.clnt_correo = :correo",
+                Cliente.class);
+        myQuery.setParameter("correo", correo);
+        return Optional.ofNullable((Cliente) myQuery.getSingleResult());
+    }
+
+    @Override
+    public List<Cliente> readAllNative() {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM clientes",
+                Cliente.class);
+        return myQuery.getResultList();
     }
 
 }

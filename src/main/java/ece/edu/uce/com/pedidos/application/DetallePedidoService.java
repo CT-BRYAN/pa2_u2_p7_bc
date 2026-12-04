@@ -1,5 +1,6 @@
 package ece.edu.uce.com.pedidos.application;
 
+import java.util.List;
 import java.util.Optional;
 
 import ece.edu.uce.com.pedidos.domain.model.DetallePedido;
@@ -33,6 +34,14 @@ public class DetallePedidoService {
 
     public Optional<DetallePedido> buscarPorCantidad(Integer cantidad) {
         return this.detallePedidoRepository.readByCantidad(cantidad);
+    }
+
+    public Optional<DetallePedido> buscarPorCantidadNative(Integer cantidad) {
+        return this.detallePedidoRepository.readByCantidadNative(cantidad);
+    }
+
+    public List<DetallePedido> buscarTodoNative() {
+        return this.detallePedidoRepository.readAllNative();
     }
 
 }

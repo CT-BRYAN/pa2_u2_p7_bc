@@ -1,5 +1,6 @@
 package ece.edu.uce.com.pedidos.infraestructure.persistence.repository;
 
+import java.util.List;
 import java.util.Optional;
 
 import ece.edu.uce.com.pedidos.domain.model.Pedido;
@@ -7,6 +8,7 @@ import ece.edu.uce.com.pedidos.domain.repository.PedidoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
@@ -46,6 +48,29 @@ public class PedidoRepositoryImpl implements PedidoRepository {
                 .createQuery("SELECT p FROM Pedido p WHERE p.numero = :numeroVariable", Pedido.class);
         query.setParameter("numeroVariable", numero);
         return Optional.ofNullable(query.getSingleResult());
+
+    }
+
+    // Native
+    @Override
+    public Optional<Pedido> readByNumberNative(String numero) {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM pedidos p WHERE p.pedd_numero = :numero",
+                Pedido.class);
+
+        myQuery.setParameter("numero", numero);
+
+        return Optional.ofNullable((Pedido) myQuery.getSingleResult());
+    }
+
+    @Override
+    public List<Pedido> readAllNative() {
+
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM pedidos",
+                Pedido.class);
+
+        return myQuery.getResultList();
 
     }
 

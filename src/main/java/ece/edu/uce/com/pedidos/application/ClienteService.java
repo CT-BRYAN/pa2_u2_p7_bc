@@ -1,5 +1,6 @@
 package ece.edu.uce.com.pedidos.application;
 
+import java.util.List;
 import java.util.Optional;
 
 import ece.edu.uce.com.pedidos.domain.model.Cliente;
@@ -33,5 +34,13 @@ public class ClienteService {
 
     public Optional<Cliente> buscarPorCorreo(String correo) {
         return this.clienteRepository.readByCorreo(correo);
+    }
+
+    public Optional<Cliente> buscarPorCorreoNative(String correo) {
+        return this.clienteRepository.readByCorreoNative(correo);
+    }
+
+    public List<Cliente> buscarTodoNative() {
+        return this.clienteRepository.readAllNative();
     }
 }

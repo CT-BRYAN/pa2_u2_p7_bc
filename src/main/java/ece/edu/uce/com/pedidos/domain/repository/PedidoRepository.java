@@ -1,5 +1,6 @@
 package ece.edu.uce.com.pedidos.domain.repository;
 
+import java.util.List;
 import java.util.Optional;
 
 import ece.edu.uce.com.pedidos.domain.model.Pedido;
@@ -19,5 +20,10 @@ public interface PedidoRepository {
     public void delete(Integer id);
 
     public Optional<Pedido> readByNumber(String numero);
+
+    // Native
+    public Optional<Pedido> readByNumberNative(String numero);
+
+    public List<Pedido> readAllNative();
 
 }

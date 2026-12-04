@@ -1,5 +1,6 @@
 package ece.edu.uce.com.pedidos.application;
 
+import java.util.List;
 import java.util.Optional;
 
 import ece.edu.uce.com.pedidos.domain.model.Pago;
@@ -33,6 +34,14 @@ public class PagoService {
 
     public Optional<Pago> buscarPorMetodoPago(String metodoPago) {
         return this.pagoRepository.readByMetodoPago(metodoPago);
+    }
+
+    public Optional<Pago> buscarPorMetodoPagoNative(String metodoPago) {
+        return this.pagoRepository.readByMetodoPagoNative(metodoPago);
+    }
+
+    public List<Pago> buscarTodoNative() {
+        return this.pagoRepository.readAllNative();
     }
 
 }

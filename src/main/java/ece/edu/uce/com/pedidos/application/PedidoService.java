@@ -1,5 +1,6 @@
 package ece.edu.uce.com.pedidos.application;
 
+import java.util.List;
 import java.util.Optional;
 
 import ece.edu.uce.com.pedidos.domain.model.Pedido;
@@ -33,6 +34,15 @@ public class PedidoService {
 
     public Optional<Pedido> buscarPorNumero(String numero) {
         return this.pedidoRepository.readByNumber(numero);
+    }
+
+    public Optional<Pedido> buscarPorNumeroNative(String numero) {
+        return this.pedidoRepository.readByNumberNative(numero);
+    }
+
+    public List<Pedido> buscarTodoNative() {
+
+        return this.pedidoRepository.readAllNative();
     }
 
 }

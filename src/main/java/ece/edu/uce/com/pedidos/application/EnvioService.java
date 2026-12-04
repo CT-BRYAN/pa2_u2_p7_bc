@@ -1,5 +1,6 @@
 package ece.edu.uce.com.pedidos.application;
 
+import java.util.List;
 import java.util.Optional;
 
 import ece.edu.uce.com.pedidos.domain.model.Envio;
@@ -33,6 +34,14 @@ public class EnvioService {
 
     public Optional<Envio> buscarPorEstadoEnvio(String estadoEnvio) {
         return this.envioRepository.readByEstadoEnvio(estadoEnvio);
+    }
+
+    public Optional<Envio> buscarPorEstadoEnvioNative(String estadoEnvio) {
+        return this.envioRepository.readByEstadoEnvioNative(estadoEnvio);
+    }
+
+    public List<Envio> buscarTodoNative() {
+        return this.envioRepository.readAllNative();
     }
 
 }

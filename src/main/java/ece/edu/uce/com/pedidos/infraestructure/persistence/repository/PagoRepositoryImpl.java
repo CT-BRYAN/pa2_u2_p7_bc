@@ -1,5 +1,6 @@
 package ece.edu.uce.com.pedidos.infraestructure.persistence.repository;
 
+import java.util.List;
 import java.util.Optional;
 
 import ece.edu.uce.com.pedidos.domain.model.Pago;
@@ -7,6 +8,7 @@ import ece.edu.uce.com.pedidos.domain.repository.PagoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
@@ -43,6 +45,24 @@ public class PagoRepositoryImpl implements PagoRepository {
                 .createQuery("SELECT pg FROM Pago pg WHERE pg.metodoPago = :metodoVariable", Pago.class);
         query.setParameter("metodoVariable", metodoPago);
         return Optional.ofNullable(query.getSingleResult());
+    }
+
+    // Native
+    @Override
+    public Optional<Pago> readByMetodoPagoNative(String metodoPago) {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM pagos pg WHERE pg.pago_metodo_pago = :metodoPago",
+                Pago.class);
+        myQuery.setParameter("metodoPago", metodoPago);
+        return Optional.ofNullable((Pago) myQuery.getSingleResult());
+    }
+
+    @Override
+    public List<Pago> readAllNative() {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM pagos",
+                Pago.class);
+        return myQuery.getResultList();
     }
 
 }

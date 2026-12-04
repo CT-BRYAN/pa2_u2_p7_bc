@@ -1,5 +1,6 @@
 package ece.edu.uce.com.pedidos.infraestructure.persistence.repository;
 
+import java.util.List;
 import java.util.Optional;
 
 import ece.edu.uce.com.pedidos.domain.model.DetallePedido;
@@ -7,6 +8,7 @@ import ece.edu.uce.com.pedidos.domain.repository.DetallePedidoRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 
 @ApplicationScoped
@@ -43,6 +45,24 @@ public class DetallePedidoRepositoryImpl implements DetallePedidoRepository {
                 .createQuery("SELECT d FROM DetallePedido d WHERE d.cantidad = :cantidadVariable", DetallePedido.class);
         query.setParameter("cantidadVariable", cantidad);
         return Optional.ofNullable(query.getSingleResult());
+    }
+
+    // Native
+    @Override
+    public Optional<DetallePedido> readByCantidadNative(Integer cantidad) {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM detalle_pedidos d WHERE d.dtpe_cantidad = :cantidad",
+                DetallePedido.class);
+        myQuery.setParameter("cantidad", cantidad);
+        return Optional.ofNullable((DetallePedido) myQuery.getSingleResult());
+    }
+
+    @Override
+    public List<DetallePedido> readAllNative() {
+        Query myQuery = this.entityManager.createNativeQuery(
+                "SELECT * FROM detalle_pedidos",
+                DetallePedido.class);
+        return myQuery.getResultList();
     }
 
 }
