@@ -65,4 +65,28 @@ public class ProductoRepositoryImpl implements ProductoRepository {
         return myQuery.getResultList();
     }
 
+    // Named
+    @Override
+    public Optional<Producto> readByNombreNamed(String nombre) {
+        TypedQuery<Producto> miQuery = this.entityManager.createNamedQuery("Producto.buscarPorNombre", Producto.class);
+        miQuery.setParameter("nombre", nombre);
+        Producto producto = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            producto = miQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(producto);
+    }
+
+    @Override
+    public Optional<Producto> readByDisponibleNamed(Boolean disponible) {
+        TypedQuery<Producto> miQuery = this.entityManager.createNamedQuery("Producto.buscarPorDisponible",
+                Producto.class);
+        miQuery.setParameter("disponible", disponible);
+        Producto producto = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            producto = miQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(producto);
+    }
+
 }

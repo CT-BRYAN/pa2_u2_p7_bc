@@ -65,4 +65,27 @@ public class PagoRepositoryImpl implements PagoRepository {
         return myQuery.getResultList();
     }
 
+    // Named
+    @Override
+    public Optional<Pago> readByMetodoPagoNamed(String metodoPago) {
+        TypedQuery<Pago> miQuery = this.entityManager.createNamedQuery("Pago.buscarPorMetodoPago", Pago.class);
+        miQuery.setParameter("metodoPago", metodoPago);
+        Pago pago = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            pago = miQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(pago);
+    }
+
+    @Override
+    public Optional<Pago> readByEstadoNamed(String estado) {
+        TypedQuery<Pago> miQuery = this.entityManager.createNamedQuery("Pago.buscarPorEstado", Pago.class);
+        miQuery.setParameter("estado", estado);
+        Pago pago = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            pago = miQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(pago);
+    }
+
 }

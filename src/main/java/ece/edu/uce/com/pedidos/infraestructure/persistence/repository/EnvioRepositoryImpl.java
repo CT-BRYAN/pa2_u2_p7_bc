@@ -64,4 +64,27 @@ public class EnvioRepositoryImpl implements EnvioRepository {
                 Envio.class);
         return myQuery.getResultList();
     }
+
+    // Named
+    @Override
+    public Optional<Envio> readByEstadoEnvioNamed(String estadoEnvio) {
+        TypedQuery<Envio> miQuery = this.entityManager.createNamedQuery("Envio.buscarPorEstadoEnvio", Envio.class);
+        miQuery.setParameter("estadoEnvio", estadoEnvio);
+        Envio envio = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            envio = miQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(envio);
+    }
+
+    @Override
+    public Optional<Envio> readByDireccionDestinoNamed(String direccionDestino) {
+        TypedQuery<Envio> miQuery = this.entityManager.createNamedQuery("Envio.buscarPorDireccionDestino", Envio.class);
+        miQuery.setParameter("direccionDestino", direccionDestino);
+        Envio envio = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            envio = miQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(envio);
+    }
 }

@@ -43,4 +43,12 @@ public class ClienteService {
     public List<Cliente> buscarTodoNative() {
         return this.clienteRepository.readAllNative();
     }
+
+    public Optional<Cliente> buscarPorCorreoNamed(String correo) {
+        return this.clienteRepository.readByCorreoNamed(correo);
+    }
+
+    public Optional<Cliente> buscarPorNombreNamed(String nombre) {
+        return this.clienteRepository.readByNombreNamed(nombre);
+    }
 }

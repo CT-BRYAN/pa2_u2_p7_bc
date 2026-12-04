@@ -65,4 +65,29 @@ public class DetallePedidoRepositoryImpl implements DetallePedidoRepository {
         return myQuery.getResultList();
     }
 
+    // Named
+    @Override
+    public Optional<DetallePedido> readByCantidadNamed(Integer cantidad) {
+        TypedQuery<DetallePedido> miQuery = this.entityManager.createNamedQuery("DetallePedido.buscarPorCantidad",
+                DetallePedido.class);
+        miQuery.setParameter("cantidad", cantidad);
+        DetallePedido detalle = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            detalle = miQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(detalle);
+    }
+
+    @Override
+    public Optional<DetallePedido> readBySubtotalNamed(Double subtotal) {
+        TypedQuery<DetallePedido> miQuery = this.entityManager.createNamedQuery("DetallePedido.buscarPorSubtotal",
+                DetallePedido.class);
+        miQuery.setParameter("subtotal", subtotal);
+        DetallePedido detalle = null;
+        if (!miQuery.getResultList().isEmpty()) {
+            detalle = miQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(detalle);
+    }
+
 }

@@ -20,4 +20,9 @@ public interface EnvioRepository {
     public Optional<Envio> readByEstadoEnvioNative(String estadoEnvio);
 
     public List<Envio> readAllNative();
+
+    // Named
+    public Optional<Envio> readByEstadoEnvioNamed(String estadoEnvio);
+
+    public Optional<Envio> readByDireccionDestinoNamed(String direccionDestino);
 }
