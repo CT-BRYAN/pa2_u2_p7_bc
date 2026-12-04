@@ -51,4 +51,12 @@ public class ClienteService {
     public Optional<Cliente> buscarPorNombreNamed(String nombre) {
         return this.clienteRepository.readByNombreNamed(nombre);
     }
+
+    public Optional<Cliente> buscarPorCorreoNamedNative(String correo) {
+        return this.clienteRepository.readByCorreoNamedNative(correo);
+    }
+
+    public Optional<Cliente> buscarPorNombreNamedNative(String nombre) {
+        return this.clienteRepository.readByNombreNamedNative(nombre);
+    }
 }

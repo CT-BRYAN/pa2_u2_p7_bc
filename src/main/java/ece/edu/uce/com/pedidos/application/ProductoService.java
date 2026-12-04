@@ -52,4 +52,12 @@ public class ProductoService {
         return this.productoRepository.readByDisponibleNamed(disponible);
     }
 
+    public Optional<Producto> buscarPorNombreNamedNative(String nombre) {
+        return this.productoRepository.readByNombreNamedNative(nombre);
+    }
+
+    public Optional<Producto> buscarPorDisponibleNamedNative(Boolean disponible) {
+        return this.productoRepository.readByDisponibleNamedNative(disponible);
+    }
+
 }

@@ -1,6 +1,5 @@
 package ece.edu.uce.com;
 
-import java.util.List;
 import java.util.Optional;
 
 import ece.edu.uce.com.pedidos.application.ClienteService;
@@ -44,92 +43,100 @@ public class Main implements QuarkusApplication {
         @Override
         public int run(String... args) throws Exception {
 
-                // NAMED - PEDIDO
-                Optional<Pedido> numeroNamed = this.pedidoService.buscarPorNumeroNamed("PED-001");
-                if (numeroNamed.isPresent()) {
-                        System.out.println("Pedido encontrado por numero: " + numeroNamed.get());
+                // NAMED NATIVE - PEDIDO
+                Optional<Pedido> pedidoNumeroNamedNative = this.pedidoService.buscarPorNumeroNamedNative("PED-001");
+                if (pedidoNumeroNamedNative.isPresent()) {
+                        System.out.println("Pedido encontrado por número : " + pedidoNumeroNamedNative.get());
                 } else {
-                        System.out.println("Pedido no encontrado por numero");
+                        System.out.println("Pedido no encontrado por número ");
                 }
 
-                Optional<Pedido> productoNamed = this.pedidoService.buscarPorProductoNamed("laptop");
-                if (productoNamed.isPresent()) {
-                        System.out.println("Pedido encontrado por producto: " + productoNamed.get());
+                Optional<Pedido> pedidoProductoNamedNative = this.pedidoService.buscarPorProductoNamedNative("laptop");
+                if (pedidoProductoNamedNative.isPresent()) {
+                        System.out.println("Pedido encontrado por producto: " + pedidoProductoNamedNative.get());
                 } else {
-                        System.out.println("Pedido no encontrado por producto");
+                        System.out.println("Pedido no encontrado por producto ");
                 }
 
-                // NAMED - CLIENTE
-                Optional<Cliente> correoNamed = this.clienteService.buscarPorCorreoNamed("ana.perez@gmail.com");
-                if (correoNamed.isPresent()) {
-                        System.out.println("Cliente encontrado por correo: " + correoNamed.get());
+                // NAMED NATIVE - CLIENTE
+                Optional<Cliente> clienteCorreoNamedNative = this.clienteService
+                                .buscarPorCorreoNamedNative("ana.perez@gmail.com");
+                if (clienteCorreoNamedNative.isPresent()) {
+                        System.out.println("Cliente encontrado por correo: " + clienteCorreoNamedNative.get());
                 } else {
                         System.out.println("Cliente no encontrado por correo");
                 }
 
-                Optional<Cliente> nombreClienteNamed = this.clienteService.buscarPorNombreNamed("Ana Perez");
-                if (nombreClienteNamed.isPresent()) {
-                        System.out.println("Cliente encontrado por nombre: " + nombreClienteNamed.get());
+                Optional<Cliente> clienteNombreNamedNative = this.clienteService
+                                .buscarPorNombreNamedNative("Ana Perez");
+                if (clienteNombreNamedNative.isPresent()) {
+                        System.out.println("Cliente encontrado por nombre: " + clienteNombreNamedNative.get());
                 } else {
                         System.out.println("Cliente no encontrado por nombre");
                 }
 
-                // NAMED - PRODUCTO
-                Optional<Producto> nombreProductoNamed = this.productoService.buscarPorNombreNamed("Teclado");
-                if (nombreProductoNamed.isPresent()) {
-                        System.out.println("Producto encontrado por nombre: " + nombreProductoNamed.get());
+                // NAMED NATIVE - PRODUCTO
+                Optional<Producto> productoNombreNamedNative = this.productoService
+                                .buscarPorNombreNamedNative("Teclado");
+                if (productoNombreNamedNative.isPresent()) {
+                        System.out.println("Producto encontrado por nombre: " + productoNombreNamedNative.get());
                 } else {
                         System.out.println("Producto no encontrado por nombre");
                 }
 
-                Optional<Producto> disponibleNamed = this.productoService.buscarPorDisponibleNamed(true);
-                if (disponibleNamed.isPresent()) {
-                        System.out.println("Producto encontrado por disponibilidad: " + disponibleNamed.get());
+                Optional<Producto> productoDisponibleNamedNative = this.productoService
+                                .buscarPorDisponibleNamedNative(true);
+                if (productoDisponibleNamedNative.isPresent()) {
+                        System.out.println("Producto encontrado por disponibilidad: "
+                                        + productoDisponibleNamedNative.get());
                 } else {
                         System.out.println("Producto no encontrado por disponibilidad");
                 }
 
-                // NAMED - DETALLE_PEDIDO
-                Optional<DetallePedido> cantidadNamed = this.detallePedidoService.buscarPorCantidadNamed(2);
-                if (cantidadNamed.isPresent()) {
-                        System.out.println("Detalle encontrado por cantidad: " + cantidadNamed.get());
+                // NAMED NATIVE - DETALLE_PEDIDO
+                Optional<DetallePedido> detalleCantidadNamedNative = this.detallePedidoService
+                                .buscarPorCantidadNamedNative(2);
+                if (detalleCantidadNamedNative.isPresent()) {
+                        System.out.println("Detalle encontrado por cantidad: " + detalleCantidadNamedNative.get());
                 } else {
                         System.out.println("Detalle no encontrado por cantidad");
                 }
 
-                Optional<DetallePedido> subtotalNamed = this.detallePedidoService.buscarPorSubtotalNamed(20.0);
-                if (subtotalNamed.isPresent()) {
-                        System.out.println("Detalle encontrado por subtotal: " + subtotalNamed.get());
+                Optional<DetallePedido> detalleSubtotalNamedNative = this.detallePedidoService
+                                .buscarPorSubtotalNamedNative(20.0);
+                if (detalleSubtotalNamedNative.isPresent()) {
+                        System.out.println("Detalle encontrado por subtotal: " + detalleSubtotalNamedNative.get());
                 } else {
                         System.out.println("Detalle no encontrado por subtotal");
                 }
 
-                // NAMED - ENVIO
-                Optional<Envio> estadoEnvioNamed = this.envioService.buscarPorEstadoEnvioNamed("PENDIENTE");
-                if (estadoEnvioNamed.isPresent()) {
-                        System.out.println("Envio encontrado por estado: " + estadoEnvioNamed.get());
+                // NAMED NATIVE - ENVIO
+                Optional<Envio> envioEstadoNamedNative = this.envioService.buscarPorEstadoEnvioNamedNative("PENDIENTE");
+                if (envioEstadoNamedNative.isPresent()) {
+                        System.out.println("Envio encontrado por estado: " + envioEstadoNamedNative.get());
                 } else {
                         System.out.println("Envio no encontrado por estado");
                 }
 
-                Optional<Envio> direccionNamed = this.envioService.buscarPorDireccionDestinoNamed("Quito");
-                if (direccionNamed.isPresent()) {
-                        System.out.println("Envio encontrado por direccion: " + direccionNamed.get());
+                Optional<Envio> envioDireccionNamedNative = this.envioService
+                                .buscarPorDireccionDestinoNamedNative("Quito");
+                if (envioDireccionNamedNative.isPresent()) {
+                        System.out.println("Envio encontrado por direccion: " + envioDireccionNamedNative.get());
                 } else {
                         System.out.println("Envio no encontrado por direccion");
                 }
 
-                // NAMED - PAGO
-                Optional<Pago> metodoPagoNamed = this.pagoService.buscarPorMetodoPagoNamed("TARJETA");
-                if (metodoPagoNamed.isPresent()) {
-                        System.out.println("Pago encontrado por metodo: " + metodoPagoNamed.get());
+                // NAMED NATIVE - PAGO
+                Optional<Pago> pagoMetodoNamedNative = this.pagoService.buscarPorMetodoPagoNamedNative("TARJETA");
+                if (pagoMetodoNamedNative.isPresent()) {
+                        System.out.println("Pago encontrado por metodo: " + pagoMetodoNamedNative.get());
                 } else {
                         System.out.println("Pago no encontrado por metodo");
                 }
 
-                Optional<Pago> estadoPagoNamed = this.pagoService.buscarPorEstadoNamed("PAGADO");
-                if (estadoPagoNamed.isPresent()) {
-                        System.out.println("Pago encontrado por estado: " + estadoPagoNamed.get());
+                Optional<Pago> pagoEstadoNamedNative = this.pagoService.buscarPorEstadoNamedNative("PAGADO");
+                if (pagoEstadoNamedNative.isPresent()) {
+                        System.out.println("Pago encontrado por estado: " + pagoEstadoNamedNative.get());
                 } else {
                         System.out.println("Pago no encontrado por estado");
                 }

@@ -90,4 +90,31 @@ public class DetallePedidoRepositoryImpl implements DetallePedidoRepository {
         return Optional.ofNullable(detalle);
     }
 
+    // Named Native
+    @Override
+    public Optional<DetallePedido> readByCantidadNamedNative(Integer cantidad) {
+        TypedQuery<DetallePedido> myQuery = this.entityManager.createNamedQuery(
+                "DetallePedido.buscarPorCantidadNamedNative",
+                DetallePedido.class);
+        myQuery.setParameter("cantidad", cantidad);
+        DetallePedido detalle = null;
+        if (!myQuery.getResultList().isEmpty()) {
+            detalle = myQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(detalle);
+    }
+
+    @Override
+    public Optional<DetallePedido> readBySubtotalNamedNative(Double subtotal) {
+        TypedQuery<DetallePedido> myQuery = this.entityManager.createNamedQuery(
+                "DetallePedido.buscarPorSubtotalNamedNative",
+                DetallePedido.class);
+        myQuery.setParameter("subtotal", subtotal);
+        DetallePedido detalle = null;
+        if (!myQuery.getResultList().isEmpty()) {
+            detalle = myQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(detalle);
+    }
+
 }

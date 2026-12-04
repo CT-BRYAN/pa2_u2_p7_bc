@@ -26,4 +26,9 @@ public interface ProductoRepository {
 
     public Optional<Producto> readByDisponibleNamed(Boolean disponible);
 
+    // Named Native
+    public Optional<Producto> readByNombreNamedNative(String nombre);
+
+    public Optional<Producto> readByDisponibleNamedNative(Boolean disponible);
+
 }

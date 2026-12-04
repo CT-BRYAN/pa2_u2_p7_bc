@@ -52,4 +52,12 @@ public class PagoService {
         return this.pagoRepository.readByEstadoNamed(estado);
     }
 
+    public Optional<Pago> buscarPorMetodoPagoNamedNative(String metodoPago) {
+        return this.pagoRepository.readByMetodoPagoNamedNative(metodoPago);
+    }
+
+    public Optional<Pago> buscarPorEstadoNamedNative(String estado) {
+        return this.pagoRepository.readByEstadoNamedNative(estado);
+    }
+
 }

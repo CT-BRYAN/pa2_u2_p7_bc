@@ -26,4 +26,9 @@ public interface DetallePedidoRepository {
     public Optional<DetallePedido> readByCantidadNamed(Integer cantidad);
 
     public Optional<DetallePedido> readBySubtotalNamed(Double subtotal);
+
+    // Named Native
+    public Optional<DetallePedido> readByCantidadNamedNative(Integer cantidad);
+
+    public Optional<DetallePedido> readBySubtotalNamedNative(Double subtotal);
 }

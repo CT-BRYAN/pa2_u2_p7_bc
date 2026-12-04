@@ -27,4 +27,9 @@ public interface PagoRepository {
 
     public Optional<Pago> readByEstadoNamed(String estado);
 
+    // Named Native
+    public Optional<Pago> readByMetodoPagoNamedNative(String metodoPago);
+
+    public Optional<Pago> readByEstadoNamedNative(String estado);
+
 }

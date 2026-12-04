@@ -5,10 +5,17 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedNativeQueries;
+import jakarta.persistence.NamedNativeQuery;
 import jakarta.persistence.NamedQueries;
 import jakarta.persistence.NamedQuery;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
+
+@NamedNativeQueries({
+        @NamedNativeQuery(name = "Envio.buscarPorEstadoEnvioNamedNative", query = "SELECT * FROM envios e WHERE e.envi_estado_envio=:estadoEnvio", resultClass = Envio.class),
+        @NamedNativeQuery(name = "Envio.buscarPorDireccionDestinoNamedNative", query = "SELECT * FROM envios e WHERE e.envi_direccion_destino=:direccionDestino", resultClass = Envio.class)
+})
 
 @NamedQueries({
         @NamedQuery(name = "Envio.buscarPorEstadoEnvio", query = "SELECT e FROM Envio e WHERE e.estadoEnvio = :estadoEnvio"),

@@ -52,4 +52,12 @@ public class EnvioService {
         return this.envioRepository.readByDireccionDestinoNamed(direccionDestino);
     }
 
+    public Optional<Envio> buscarPorEstadoEnvioNamedNative(String estadoEnvio) {
+        return this.envioRepository.readByEstadoEnvioNamedNative(estadoEnvio);
+    }
+
+    public Optional<Envio> buscarPorDireccionDestinoNamedNative(String direccionDestino) {
+        return this.envioRepository.readByDireccionDestinoNamedNative(direccionDestino);
+    }
+
 }

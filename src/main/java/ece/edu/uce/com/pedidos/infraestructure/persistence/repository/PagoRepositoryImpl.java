@@ -88,4 +88,29 @@ public class PagoRepositoryImpl implements PagoRepository {
         return Optional.ofNullable(pago);
     }
 
+    // Named Native
+    @Override
+    public Optional<Pago> readByMetodoPagoNamedNative(String metodoPago) {
+        TypedQuery<Pago> myQuery = this.entityManager.createNamedQuery("Pago.buscarPorMetodoPagoNamedNative",
+                Pago.class);
+        myQuery.setParameter("metodoPago", metodoPago);
+        Pago pago = null;
+        if (!myQuery.getResultList().isEmpty()) {
+            pago = myQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(pago);
+    }
+
+    @Override
+    public Optional<Pago> readByEstadoNamedNative(String estado) {
+        TypedQuery<Pago> myQuery = this.entityManager.createNamedQuery("Pago.buscarPorEstadoNamedNative",
+                Pago.class);
+        myQuery.setParameter("estado", estado);
+        Pago pago = null;
+        if (!myQuery.getResultList().isEmpty()) {
+            pago = myQuery.getResultList().get(0);
+        }
+        return Optional.ofNullable(pago);
+    }
+
 }

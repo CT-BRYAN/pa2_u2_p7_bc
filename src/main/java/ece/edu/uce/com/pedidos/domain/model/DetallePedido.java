@@ -5,10 +5,17 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedNativeQueries;
+import jakarta.persistence.NamedNativeQuery;
 import jakarta.persistence.NamedQueries;
 import jakarta.persistence.NamedQuery;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
+
+@NamedNativeQueries({
+        @NamedNativeQuery(name = "DetallePedido.buscarPorCantidadNamedNative", query = "SELECT * FROM detalle_pedidos d WHERE d.dtpe_cantidad=:cantidad", resultClass = DetallePedido.class),
+        @NamedNativeQuery(name = "DetallePedido.buscarPorSubtotalNamedNative", query = "SELECT * FROM detalle_pedidos d WHERE d.dtpe_subtotal=:subtotal", resultClass = DetallePedido.class)
+})
 
 @NamedQueries({
         @NamedQuery(name = "DetallePedido.buscarPorCantidad", query = "SELECT d FROM DetallePedido d WHERE d.cantidad = :cantidad"),
