@@ -20,31 +20,35 @@ public class Main implements QuarkusApplication {
     @Override
     public int run(String... args) throws Exception {
 
-        // criteria
+        /*Pedido pedidoUno = new Pedido();
+        pedidoUno.setProducto("laptop");
+        pedidoUno.setPrecio(100.0);
+        pedidoUno.setFecha(LocalDateTime.now());
+        pedidoUno.setNumero("PED-001");
+        this.pedidoService.guardar(pedidoUno);*/
 
-        Optional<Pedido> pedidoNumeroCriteria = this.pedidoService.buscarPorNumeroCriteria("PED-001");
-
-        if (pedidoNumeroCriteria.isPresent()) {
-            System.out.println("Pedido encontrado por número criteria: "
-                    + pedidoNumeroCriteria.get());
+        Optional<Pedido> pedidoNumeroNamedNative = this.pedidoService.buscarPorNumeroNamedNative("PED-001");
+        if (pedidoNumeroNamedNative.isPresent()) {
+            System.out.println("Pedido encontrado por número : " + pedidoNumeroNamedNative.get());
         } else {
-            System.out.println("Pedido no encontrado por número criteria");
+            System.out.println("Pedido no encontrado por número ");
         }
 
-        List<Pedido> pedidosFiltros = this.pedidoService.buscarTodosFiltros(
-                "PED-001",
-                null,
-                100.0);
-
-        if (!pedidosFiltros.isEmpty()) {
-            System.out.println("Pedidos encontrados mediante filtros:");
-
-            pedidosFiltros.forEach(pedido -> System.out.println(pedido));
-
+        Optional<Pedido> numeroNamed = this.pedidoService.buscarPorNumeroNamed("PED-0001");
+        if (numeroNamed.isPresent()) {
+            System.out.println("Pedido encontrado por numero: "
+                    + numeroNamed.get());
         } else {
-            System.out.println("No se encontraron pedidos con los filtros especificados.");
+            System.out.println("Pedido no encontrado por numero");
         }
 
+        Optional<Pedido> productoNamed = this.pedidoService.buscarPorProductoNamed("laptop");
+        if (productoNamed.isPresent()) {
+            System.out.println("Pedido encontrado por producto: "
+                    + productoNamed.get());
+        } else {
+            System.out.println("Pedido no encontrado por producto");
+        }
         return 0;
 
     }
